@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Transaksi {
+  id      String @id
+  tgl     String // YYYY-MM-DD, tanggal lokal pengguna
+  jenis   String // keluar | masuk | tabung | tarik
+  ref     String // id kategori atau tujuan
+  nominal BigInt
+  ket     String
+  dibuat  BigInt
+
+  @@index([tgl])
+}
+
+model Kategori {
+  id     String @id
+  jenis  String
+  nama   String
+  urutan BigInt
+}
+
+model Tujuan {
+  id      String @id
+  nama    String
+  target  BigInt
+  tenggat String
+  awal    BigInt
+  urutan  BigInt
+}
+
+model Anggaran {
+  bulan String @id
+  data  Json
+}
+
+model Target {
+  bulan String @id
+  data  Json
+}
+
+model Pengaturan {
+  id     Int     @id @default(1)
+  awal   BigInt  @default(0)
+  contoh Boolean @default(false)
+}
+
+model GagalMasuk {
+  id    Int      @id @default(autoincrement())
+  waktu DateTime @default(now())
+}
