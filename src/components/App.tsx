@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ambil, simpan } from "@/app/actions";
+import { LogOut } from "lucide-react";
+import { ambil, keluar, simpan } from "@/app/actions";
 import Forms, { type Ubah } from "./Forms";
 import { Anggaran, Ringkasan, Tabungan, Target, Transaksi, type Dialog } from "./pages";
 import { contoh, geser, nmBln, nowYm, posMinus, selisihData, tanpaContoh, type Data } from "@/lib/model";
@@ -100,6 +101,7 @@ function Isi({ awal }: { awal: Data }) {
           ))}
         </nav>
         <button className="o" onClick={() => setDlg({ k: "data" })}>Data</button>
+        <button className="o" onClick={() => keluar()} aria-label="Keluar dari akun" title="Keluar dari akun"><LogOut size={18} aria-hidden style={{ display: "block" }} /></button>
         <button className="b n catat" onClick={() => setDlg({ k: "tx" })}>Catat transaksi</button>
       </header>
       {(d.contoh || (!d.tx.length && !d.pos.length)) && (

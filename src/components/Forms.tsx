@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { keluar } from "@/app/actions";
 import type { Dialog } from "./pages";
 import {
   JENIS, angka, contoh, kosong, namaRef, nmBln, num, rapikan, rp, saldoPos, setBulan, targetB, today, uid, urut, warisan,
@@ -223,7 +222,6 @@ function FormData_(p: P) {
         <button type="button" className="o" onClick={() => berkas.current?.click()}>Pulihkan dari cadangan</button>
         <button type="button" className="o" onClick={() => yakin("Hapus semua data?") && kirim("Data dikosongkan.", () => kosong())}>Kosongkan dan mulai dari nol</button>
         <button type="button" className="o" onClick={() => yakin("Ganti semua data dengan data contoh?") && kirim("Data contoh dimuat.", () => contoh())}>Muat data contoh</button>
-        <button type="button" className="o" onClick={() => keluar()}>Keluar dari akun</button>
       </div>
       <input ref={berkas} type="file" accept=".json,application/json" hidden aria-label="Berkas cadangan" onChange={pulih} />
       <Kaki galat={galat} tutup={p.tutup} label="Simpan saldo" />
